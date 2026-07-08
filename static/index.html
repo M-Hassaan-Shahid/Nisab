@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisab — Zakat calculator with the full math</title>
+<meta name="description" content="Calculate your Zakat step by step: cash, gold, silver, business inventory, investments, liabilities. Live nisab threshold, full breakdown, free PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="brand-ur" lang="ur">نصاب</span> Nisab</div>
+  <span class="top-note">Free · No signup · Nothing stored</span>
+</header>
+
+<main>
+  <!-- intro -->
+  <section class="step-view" id="intro">
+    <div class="ornament">✦</div>
+    <h1>Calculate your Zakat.<br><em>See the full math.</em></h1>
+    <p class="sub">Six short steps — cash, gold, silver, business, investments, debts.
+    The nisab threshold uses today's metal prices, and you get the complete
+    breakdown, not just a number.</p>
+    <div class="rate-box" id="rateBox">
+      <p class="rate-status" id="rateStatus">Fetching today's gold &amp; silver rates…</p>
+      <div class="rate-inputs">
+        <label>Currency
+          <select id="currency">
+            <option value="PKR" selected>PKR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+            <option value="AED">AED</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </label>
+        <label>Gold / gram <input type="number" id="goldRate" min="0" step="any"></label>
+        <label>Silver / gram <input type="number" id="silverRate" min="0" step="any"></label>
+      </div>
+      <p class="rate-hint">Local bullion rates differ — adjust these to your market's
+      rates any time.</p>
+    </div>
+    <button class="cta" id="startBtn">Begin</button>
+  </section>
+
+  <!-- wizard -->
+  <section class="step-view" id="wizard" hidden>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="step-count" id="stepCount"></p>
+    <h2 id="stepTitle"></h2>
+    <p class="step-help" id="stepHelp"></p>
+    <div id="stepFields"></div>
+    <div class="nav-row">
+      <button class="ghost" id="backBtn">Back</button>
+      <button class="cta small" id="nextBtn">Next</button>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section class="step-view" id="results" hidden>
+    <div class="ornament">✦</div>
+    <h2 class="r-title" id="verdictTitle"></h2>
+    <p class="r-amount" id="verdictAmount"></p>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="actions">
+      <button class="cta" id="pdfBtn">Download PDF</button>
+      <button class="ghost" id="restartBtn">Start over</button>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">
+      <!-- AdSense slot: results screen — the single monetization surface -->
+      <span>ad</span>
+    </div>
+
+    <p class="fine">Nisab: 87.48g gold / 612.36g silver · Rate: 2.5% of net zakatable
+    wealth · For unusual situations, consult a qualified scholar.</p>
+  </section>
+</main>
+
+<footer>
+  <p lang="ur" class="foot-ur">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ</p>
+  <p>Establish prayer and give Zakat — 2:110</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
